@@ -19,9 +19,8 @@
    Leave out any line you don't need.
 ------------------------------------------------------------------- */
 window.SITE = {
-  // leave empty to show only LinkedIn. To add it, write it in two parts so spam bots can't copy it:
-  // ['yourname', 'gmail.com'].join(String.fromCharCode(64))
-  email:    '',
+  // written in two parts so simple spam bots can't copy it. Leave it as '' to show only LinkedIn.
+  email:    ['mradul.chauhan000', 'gmail.com'].join(String.fromCharCode(64)),
   linkedin: 'https://www.linkedin.com/in/mradul-chauhan-779730326',
   behance:  '',      // add the link when your page has projects on it
   resume:   ''       // for example  m/Mradul_Chauhan_Resume.pdf
