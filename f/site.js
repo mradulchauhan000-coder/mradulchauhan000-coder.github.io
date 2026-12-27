@@ -9,18 +9,19 @@ const id=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const plays=p=>p.film||p.youtube;
 
 /* ---- projects ---- */
-const frame=p=>`<div class="film">${p.loop?`<video data-src="${esc(p.loop)}" poster="${esc(p.poster)}" muted loop playsinline preload="none" aria-label="Clips from ${esc(p.name)}"></video>`:`<img src="${esc(p.poster)}" alt="Still from ${esc(p.name)}" loading="lazy">`}${plays(p)?`<button type="button" data-film data-play="${id(p)}" aria-label="Watch ${esc(p.name)} with sound"></button>`:''}</div>`;
-const watch=p=>plays(p)?`<div class="btns"><a class="btn go" href="${esc(p.film||'https://youtu.be/'+p.youtube)}" data-play="${id(p)}">Watch with sound</a><span class="len">${esc(p.length)}</span></div>`:'';
-const big=p=>`<article class="job" id="${id(p)}" data-type="${esc(p.type)}">${frame(p)}${p.skim&&p.wave?`<div class="skim" data-id="${id(p)}"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" value="0" step="any" aria-label="Skim through ${esc(p.name)}"><p><span>${touch?'Slide along the line to skim the film':'Move along the line to skim the film'}</span><b></b></p></div>`:''}
- <div class="say"><h2>${esc(p.name)}</h2><div><p class="lead">${esc(p.about)}</p>${watch(p)}<small>${esc(p.credit)}</small></div></div>
+const frame=p=>`<div class="film">${p.loop?`<video data-src="${esc(p.loop)}" poster="${esc(p.poster)}" muted loop playsinline preload="none" aria-label="Clips from ${esc(p.name)}"></video>`:`<img src="${esc(p.poster)}" alt="Still from ${esc(p.name)}" loading="lazy">`}${plays(p)?`<button type="button" data-film data-play="${id(p)}" aria-label="Play ${esc(p.name)}"><i aria-hidden="true"></i></button>`:''}</div>`;
+const line=p=>p.skim&&p.wave?`<div class="skim" data-id="${id(p)}"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="100" value="0" step="any" aria-label="Skim through ${esc(p.name)}"><b></b></div>`:'';
+const info=p=>`<p class="meta">${esc([p.type,p.length].filter(Boolean).join(', '))}</p>`,by=p=>p.credit?`<details><summary>Credits</summary><small>${esc(p.credit)}</small></details>`:'';
+const big=p=>`<article class="job" id="${id(p)}" data-type="${esc(p.type)}">${frame(p)}${line(p)}
+ <div class="say"><div><h2>${esc(p.name)}</h2>${info(p)}</div><div><p class="lead">${esc(p.about)}</p>${by(p)}</div></div>
  ${p.compare?`<div class="then"><div><h3>${esc(p.compare.title)}</h3><p>${esc(p.compare.text)}</p></div><div><div class="cmp" data-video="${esc(p.compare.video)}" data-still="${esc(p.compare.still)}"><canvas width="1120" height="630" role="img" aria-label="${esc(p.compare.left)} and ${esc(p.compare.right)} side by side"></canvas><input type="range" min="0" max="100" value="50" step="any" aria-label="Compare ${esc(p.compare.left)} and ${esc(p.compare.right)}"><i></i></div><div class="ends"><span>${esc(p.compare.left)}</span><span>${esc(p.compare.right)}</span></div></div></div>`:''}</article>`;
-const less=p=>`<article class="card" id="${id(p)}" data-type="${esc(p.type)}">${frame(p)}<h3>${esc(p.name)}</h3><p>${esc(p.about)}</p>${watch(p)}<small>${esc(p.credit)}</small></article>`;
+const less=p=>`<article class="card" id="${id(p)}" data-type="${esc(p.type)}">${frame(p)}${line(p)}<h3>${esc(p.name)}</h3>${info(p)}<p>${esc(p.about)}</p>${by(p)}</article>`;
 let out='',row=[];const flush=()=>{if(row.length){out+=`<div class="cards">${row.map(less).join('')}</div>`;row=[]}};
 all.forEach(p=>{if(p.big){flush();out+=big(p)}else row.push(p)});flush();
 $('#films').innerHTML=out;
-/* a list of titles appears by itself from the third project on, and types to filter by from the fifth */
+/* a list of titles appears by itself once there are more than six projects, with types to filter by */
 const types=[...new Set(all.map(p=>p.type).filter(Boolean))];
-if(all.length>2){const box=$('#list');box.hidden=false;box.innerHTML=(all.length>4&&types.length>1?`<div class="types" role="group" aria-label="Show">${['All',...types].map((t,i)=>`<button type="button" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>`:'')+`<ul>${all.map(p=>`<li data-type="${esc(p.type)}"><a href="#${id(p)}" data-peek="${esc(p.poster)}"><span>${esc(p.name)}</span><small>${esc(p.type)}</small><small>${esc(p.length)}</small></a></li>`).join('')}</ul>`;
+if(all.length>6){const box=$('#list');box.hidden=false;box.innerHTML=(all.length>4&&types.length>1?`<div class="types" role="group" aria-label="Show">${['All',...types].map((t,i)=>`<button type="button" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>`:'')+`<ul>${all.map(p=>`<li data-type="${esc(p.type)}"><a href="#${id(p)}" data-peek="${esc(p.poster)}"><span>${esc(p.name)}</span><small>${esc(p.type)}</small><small>${esc(p.length)}</small></a></li>`).join('')}</ul>`;
  $$('.types button',box).forEach(b=>b.onclick=()=>{$$('.types button',box).forEach(x=>x.setAttribute('aria-pressed',x==b));const t=b.textContent;$$('[data-type]').forEach(e=>e.hidden=t!='All'&&e.dataset.type!=t)})}
 
 /* ---- links ---- */
