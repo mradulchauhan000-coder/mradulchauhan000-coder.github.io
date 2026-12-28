@@ -151,13 +151,14 @@ const hero=$('.hero'),h1=$('#name');
 const NAME={spots:[],top:0,on:false};
 if(!calm)safe('name',()=>{
  const cv=document.createElement('canvas');cv.className='rock';cv.setAttribute('aria-hidden','true');h1.append(cv);
- const g=GLX(cv,`uniform sampler2D M,K,N,D;uniform vec2 res,pan,fit;uniform float t,up,rise,lo;
+ const g=GLX(cv,`uniform sampler2D M,K,N,D;uniform vec2 res,pan,fit;uniform vec3 deep,light;uniform float t,up,rise,lo;
  void main(){vec2 as=vec2(res.x/res.y,1.),q=uv*as;float a=texture(M,uv).r;float px=1./res.y;
-  vec2 k=vec2(.70,.44)+pan+(uv-.5)*fit;vec3 c=texture(K,k).rgb;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.25);c=mix(vec3(.082,.130,.102),c*.80,.82);
-  float lip=clamp(a-texture(M,uv-vec2(0.,3.*px)).r,0.,1.);c+=vec3(.34,.42,.32)*lip*.55;
+  vec2 k=vec2(.70,.44)+pan+(uv-.5)*fit;float n0=texture(N,q*.13+vec2(t*.006,0.)).r;vec3 c=texture(K,k).rgb;float l=dot(c,vec3(.3,.59,.11));float rock=pow(clamp(l*1.7,0.,1.),.75);c=mix(deep,light,clamp(.92-uv.y*.85+(rock-.5)*.42+(n0-.5)*.35,0.,1.));
+  float lip=clamp(a-texture(M,uv-vec2(0.,3.*px)).r,0.,1.);c+=light*lip*.35;
   float n1=texture(N,q*.21+vec2(-t*.011,t*.002)).r,n2=texture(N,q*.55+vec2(-t*.024,-t*.004)+n1*.2).r,n3=texture(N,q*1.5+vec2(-t*.04,t*.01)+n2*.15).r;float w=n1*.5+n2*.34+n3*.16;
   float low=smoothstep(lo,mix(.98,1.06,step(.5,lo)),uv.y+rise*.7);float f=smoothstep(.18,.74,w*.62+low*.62-.22+rise*.35)*mix(1.,texture(D,uv).r,.96)*smoothstep(lo-.1,lo+.4,uv.y+rise);
   float s=smoothstep(0.,.42,up*1.75-uv.x*.75-(1.-uv.y)*.12-w*.42);a*=s*(1.-f*mix(.76,1.,rise));o=vec4(c*a,a);}`);
+ const css=getComputedStyle(root),rgb=n=>{const v=css.getPropertyValue(n).trim();return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255)};g.fv('deep',3,rgb('--deep'));g.fv('light',3,rgb('--light'));
  const mt=g.tex('M'),kt=g.tex('K',{mip:true});g.tex('N',{repeat:true}).grid(NS,NS,noise);const dt_=g.tex('D');let w,h,d,air,up=0,t0=0,rx=0,ry=0,ok=false;
  const im=new Image;im.onload=()=>{kt.pic(im);ok=true;size();h1.classList.add('cut')};
  const PAD=.10;
@@ -207,10 +208,16 @@ if(!touch)safe('peek',()=>{const L=$$('[data-peek]');if(!L.length)return;const b
  add(null,{name:'peek',tick(dt){const f=1-Math.exp(-dt*(calm?60:9));x+=(P.x-x)*f;y+=(P.y-y)*f;k+=((on&&!away?1:0)-k)*(1-Math.exp(-dt*12));r+=(clamp(P.vx/260,-7,7)-r)*(1-Math.exp(-dt*8));bx.style.opacity=k<.01?0:1;if(k>.01)bx.style.transform=`translate3d(${x+30}px,${y-bx.offsetHeight*.5}px,0) rotate(${calm?0:r}deg) scale(${(.82+.18*k).toFixed(3)})`;bx.style.clipPath=`inset(${((1-k)*50).toFixed(1)}% 0)`}})});
 
 /* ---------- 5. films lean towards the mouse and hand you a play button ---------- */
-if(!touch)safe('films',()=>{const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<i></i>';document.body.append(cur);root.classList.add('fx');
- let over=null,x=P.x,y=P.y,k=0;document.addEventListener('pointerover',e=>{over=e.pointerType=='mouse'?e.target.closest('button[data-film]'):null});
+if(!touch)safe('films',()=>{const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<b></b><i></i>';const glow=document.createElement('div');glow.id='glow';glow.setAttribute('aria-hidden','true');document.body.append(glow,cur);root.classList.add('fx');
+ /* a small sun takes the place of the arrow; if the page ever runs slowly the normal arrow comes back */
+ let sun=!calm,late=16,seen=0;const tri=$('i',cur),disc=$('b',cur);if(sun)root.classList.add('sun');let gx=P.x,gy=P.y,gk=0,dk=.18,link=null;
+ let over=null,x=P.x,y=P.y,k=0;document.addEventListener('pointerover',e=>{const m=e.pointerType=='mouse';over=m?e.target.closest('button[data-film]'):null;link=m&&!over?e.target.closest('a,button,summary,input,label'):null});
  const T=$$('.film').map(el=>({el,a:0,b:0,big:el.classList.contains('film')}));const vis=new Set;const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));T.forEach(q=>o.observe(q.el));
- add(null,{name:'films',tick(dt){const f=1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&!away&&!$('#player').open;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));if(k>.004){const s=calm?0:clamp(Math.hypot(P.vx,P.vy)/6000,0,.28),a=Math.atan2(P.vy,P.vx);cur.style.opacity=1;cur.style.transform=`translate3d(${x}px,${y}px,0) rotate(${a}rad) scale(${k*(1+s)},${k*(1-s)}) rotate(${-a}rad)`}else cur.style.opacity=0;
+ add(null,{name:'films',tick(dt){const open=$('#player').open,here=P.seen&&P.type=='mouse'&&!away&&!open;
+  if(sun&&here){late=lerp(late,dt*1000,.04);if(++seen>90&&late>42){sun=false;root.classList.remove('sun')}}
+  const f=sun?1:1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&here;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));dk+=((link?.11:P.down?.13:.18)-dk)*(1-Math.exp(-dt*16));
+  const z=sun?lerp(dk,1,k):k;cur.style.opacity=(sun?here:k>.004)?1:0;cur.style.transform=`translate3d(${x}px,${y}px,0)`;disc.style.transform=`scale(${z.toFixed(3)})`;tri.style.transform=`scale(${k.toFixed(3)})`;
+  if(sun){const e=1-Math.exp(-dt*11);gx+=(P.x-gx)*e;gy+=(P.y-gy)*e;gk+=((here&&!over?(link?1:.72):0)-gk)*(1-Math.exp(-dt*10));glow.className=link?'ring':'';glow.style.opacity=gk<.01?0:1;glow.style.transform=`translate3d(${gx}px,${gy}px,0) scale(${gk.toFixed(3)})`}else glow.style.opacity=0;
   if(calm)return;for(const q of T){if(!vis.has(q.el))continue;const r=q.el.getBoundingClientRect(),u=(P.x-r.left)/r.width,v=(P.y-r.top)/r.height,i=P.seen&&!away&&u>0&&u<1&&v>0&&v<1&&!q.el.classList.contains('below'),m=q.big?1.5:9,e=1-Math.exp(-dt*9);q.a+=((i?(u-.5)*m:0)-q.a)*e;q.b+=((i?(.5-v)*m:0)-q.b)*e;const on=Math.abs(q.a)+Math.abs(q.b)>.01;q.el.style.transform=on?`perspective(${q.big?1800:900}px) rotateX(${q.b}deg) rotateY(${q.a}deg)${q.big?'':` scale(${1+.02*(i?1:0)})`}`:''}}})});
 
 /* buttons lean towards the mouse */
