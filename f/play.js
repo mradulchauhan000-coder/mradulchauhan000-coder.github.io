@@ -187,16 +187,15 @@ if(!touch)safe('peek',()=>{const L=$$('[data-peek]');if(!L.length)return;const b
  add(null,{name:'peek',tick(dt){const f=1-Math.exp(-dt*(calm?60:9));x+=(P.x-x)*f;y+=(P.y-y)*f;k+=((on&&!away?1:0)-k)*(1-Math.exp(-dt*12));r+=(clamp(P.vx/260,-7,7)-r)*(1-Math.exp(-dt*8));bx.style.opacity=k<.01?0:1;if(k>.01)bx.style.transform=`translate3d(${x+30}px,${y-bx.offsetHeight*.5}px,0) rotate(${calm?0:r}deg) scale(${(.82+.18*k).toFixed(3)})`;bx.style.clipPath=`inset(${((1-k)*50).toFixed(1)}% 0)`}})});
 
 /* ---------- 5. films lean towards the mouse and hand you a play button ---------- */
-if(!touch)safe('films',()=>{const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<b></b><i></i>';const glow=document.createElement('div');glow.id='glow';glow.setAttribute('aria-hidden','true');document.body.append(glow,cur);root.classList.add('fx');
- /* a small sun takes the place of the arrow; if the page ever runs slowly the normal arrow comes back */
- let sun=!calm,late=16,seen=0;const tri=$('i',cur),disc=$('b',cur);if(sun)root.classList.add('sun');let gx=P.x,gy=P.y,gk=0,dk=.18,link=null;
+if(!touch)safe('films',()=>{const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<b></b><i></i>';document.body.append(cur);root.classList.add('fx');
+ /* a black dot takes the place of the arrow; if the page ever runs slowly the normal arrow comes back */
+ let dot=!calm,late=16,seen=0;const tri=$('i',cur),disc=$('b',cur);if(dot)root.classList.add('dot');let dk=.18,link=null;
  let over=null,x=P.x,y=P.y,k=0;document.addEventListener('pointerover',e=>{const m=e.pointerType=='mouse';over=m?e.target.closest('button[data-film]'):null;link=m&&!over?e.target.closest('a,button,summary,input,label'):null});
  const T=$$('.film').map(el=>({el,a:0,b:0,big:el.classList.contains('film')}));const vis=new Set;const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));T.forEach(q=>o.observe(q.el));
  add(null,{name:'films',tick(dt){const open=$('#player').open,here=P.seen&&P.type=='mouse'&&!away&&!open;
-  if(sun&&here){late=lerp(late,dt*1000,.04);if(++seen>90&&late>42){sun=false;root.classList.remove('sun')}}
-  const f=sun?1:1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&here;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));dk+=((link?.11:P.down?.13:.18)-dk)*(1-Math.exp(-dt*16));
-  const z=sun?lerp(dk,1,k):k;cur.style.opacity=(sun?here:k>.004)?1:0;cur.style.transform=`translate3d(${x}px,${y}px,0)`;disc.style.transform=`scale(${z.toFixed(3)})`;tri.style.transform=`scale(${k.toFixed(3)})`;
-  if(sun){const e=1-Math.exp(-dt*11);gx+=(P.x-gx)*e;gy+=(P.y-gy)*e;gk+=((here&&!over?(link?1:.72):0)-gk)*(1-Math.exp(-dt*10));glow.className=link?'ring':'';glow.style.opacity=gk<.01?0:1;glow.style.transform=`translate3d(${gx}px,${gy}px,0) scale(${gk.toFixed(3)})`}else glow.style.opacity=0;
+  if(dot&&here){late=lerp(late,dt*1000,.04);if(++seen>90&&late>42){dot=false;root.classList.remove('dot')}}
+  const f=dot?1:1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&here;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));dk+=((link||P.down?.13:.18)-dk)*(1-Math.exp(-dt*16));
+  const z=dot?lerp(dk,1,k):k;cur.style.opacity=(dot?here:k>.004)?1:0;cur.style.transform=`translate3d(${x}px,${y}px,0)`;disc.style.transform=`scale(${z.toFixed(3)})`;tri.style.transform=`scale(${k.toFixed(3)})`;
   if(calm)return;for(const q of T){if(!vis.has(q.el))continue;const r=q.el.getBoundingClientRect(),u=(P.x-r.left)/r.width,v=(P.y-r.top)/r.height,i=P.seen&&!away&&u>0&&u<1&&v>0&&v<1&&!q.el.classList.contains('below'),m=q.big?1.5:9,e=1-Math.exp(-dt*9);q.a+=((i?(u-.5)*m:0)-q.a)*e;q.b+=((i?(.5-v)*m:0)-q.b)*e;const on=Math.abs(q.a)+Math.abs(q.b)>.01;q.el.style.transform=on?`perspective(${q.big?1800:900}px) rotateX(${q.b}deg) rotateY(${q.a}deg)${q.big?'':` scale(${1+.02*(i?1:0)})`}`:''}}})});
 
 /* buttons lean towards the mouse */
