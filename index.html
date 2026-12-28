@@ -16,8 +16,8 @@
 <style>
 @font-face{font-family:Archivo;src:url(f/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;
-/* colours of the name (shadow, light) and of the mouse */
---deep:#c23a12;--light:#f9a63a;--sun:#ee7a1e;--fog:#dfe4de;--ink:#16221b;--soft:#45554b;--mw:max(1500px,82vw);--gut:clamp(18px,4.6vw,76px);--gap:clamp(18px,2.6vw,44px);--ease:cubic-bezier(.2,.8,.2,1)}
+/* colours of the name and of the mouse */
+--name:#0a0a0a;--sun:#ee7a1e;--fog:#dfe4de;--ink:#16221b;--soft:#45554b;--mw:max(1500px,82vw);--gut:clamp(18px,4.6vw,76px);--gap:clamp(18px,2.6vw,44px);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:20px}[hidden]{display:none!important}
 body{background:var(--fog);color:var(--ink);font:430 clamp(17.5px,.9vw,26px)/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:#0000}
@@ -47,8 +47,8 @@ h3{font-weight:560;font-size:clamp(22px,1.9vw,max(30px,1.4vw));letter-spacing:-.
 nav{display:flex;gap:clamp(20px,2.6vw,42px);font-weight:560}nav a{text-decoration:none;padding:12px 0;background:linear-gradient(var(--ink),var(--ink)) 0 80%/0 2px no-repeat;transition:background-size .35s var(--ease)}nav a:hover{background-size:100% 2px}
 .who{display:grid;gap:clamp(20px,4.6svh,46px)}
 .who .lead{max-width:19em;font-weight:480}.who .lead b{display:block;font-weight:640}
-h1{position:relative;color:var(--deep);font-stretch:100%;font-weight:570;font-size:min(13vw,36svh);letter-spacing:-.05em;line-height:1;white-space:nowrap;margin-left:-.055em;margin-bottom:-.12em}h1 span{display:inline-block}
-h1.two{line-height:.86;margin-bottom:-.02em}h1.two span{display:block;width:max-content}h1.cut{color:#0000}.rock{position:absolute;pointer-events:none;max-width:none}
+h1{position:relative;color:var(--name);font-stretch:100%;font-weight:570;font-size:min(13vw,36svh);letter-spacing:-.05em;line-height:1;white-space:nowrap;margin-left:-.055em;margin-bottom:-.12em}h1 span{display:inline-block}
+h1.two{line-height:.86;margin-bottom:-.02em}h1.two span{display:block;width:max-content}
 .hero .flock{z-index:4}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2.6svh,26px)}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:max(50px,2.8em);padding:0 1.35em;border:1.5px solid var(--ink);border-radius:99px;background:none;color:inherit;font:580 .97em/1 Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
@@ -70,7 +70,7 @@ a.btn.go::before{content:"";border:solid #0000;border-width:7px 0 7px 11px;borde
 .job{scroll-margin-top:20px}.film>img{width:100%;height:100%;object-fit:cover}.film .over{position:absolute;inset:0;opacity:0;z-index:1}.film.skimming .over{opacity:1}
 .skim{position:relative;margin-top:14px}.skim canvas{width:100%;height:clamp(34px,5.4svh,54px)}.skim input{position:absolute;inset:-7px 0 auto;width:100%;height:calc(clamp(34px,5.4svh,54px) + 14px);opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y;z-index:2}.skim:focus-within canvas{outline:2px solid #16221b66;outline-offset:6px}.skim b{position:absolute;right:0;top:100%;font-size:.9em;font-weight:600;font-variant-numeric:tabular-nums}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,10vh,110px) var(--gap);padding-bottom:clamp(90px,17vh,200px)}.card h3{font-size:clamp(30px,3vw,max(48px,2.3vw));font-weight:480;letter-spacing:-.035em;margin:20px 0 2px}.meta{color:var(--soft);margin-bottom:12px}
-details{margin-top:14px;color:var(--soft)}summary{cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:44px;list-style:none;font-weight:540;color:var(--ink)}summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}[open]>summary::after{transform:translateY(2px) rotate(225deg)}details small{display:block;font-size:.92em;line-height:1.5;max-width:40em}
+.card small,.say small{display:block;margin-top:12px;font-size:.9em;color:var(--soft)}
 .film button i{position:absolute;left:clamp(16px,1.7vw,28px);bottom:clamp(16px,1.7vw,28px);width:clamp(46px,3.6vw,62px);aspect-ratio:1;border-radius:50%;background:var(--sun);transition:opacity .25s}.film button i::before{content:"";position:absolute;left:39%;top:31%;width:32%;height:38%;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}.film.skimming button i{opacity:0}@media(hover:hover){.fx .film button i{opacity:0}}.card{scroll-margin-top:20px}
 .job{padding-bottom:clamp(90px,17vh,200px)}#work{padding-top:clamp(8px,2svh,22px)}
 .film{position:relative;aspect-ratio:16/9;overflow:hidden;outline:1px solid #0000;backface-visibility:hidden}
@@ -164,13 +164,13 @@ dialog button{position:absolute;right:0;bottom:calc(100% + 6px);min-height:44px;
  <img src="m/trees.webp" alt="" width="1920" height="1280"><img src="m/trees.webp" alt="" width="1920" height="1280"><img src="m/trees.webp" alt="" width="1920" height="1280">
  <div class="end"><div class="wrap"><h2>Contact</h2><a class="mail" data-mail="show" href="#contact">Email me</a>
   <div class="btns" data-links><button class="btn go" type="button" id="copy">Copy email</button></div></div></div>
- <footer><div class="wrap"><span>Mradul Chauhan, Noida, India</span><span>Landscape photographs from Unsplash</span></div></footer>
+ <footer><div class="wrap"><span>Mradul Chauhan, Noida, India</span></div></footer>
 </section>
 </main>
 
 <dialog id="player"><button type="button">Close</button><div></div></dialog>
-<script src="projects.js?v=20261228a" defer></script>
-<script src="f/site.js?v=20261228a" defer></script>
-<script src="f/play.js?v=20261228a" defer></script>
+<script src="projects.js?v=20261228b" defer></script>
+<script src="f/site.js?v=20261228b" defer></script>
+<script src="f/play.js?v=20261228b" defer></script>
 </body>
 </html>

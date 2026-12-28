@@ -146,38 +146,17 @@ if(!calm){
  safe('cliff depth',()=>{const h=$('.cliff'),im=$('img',h);let rx=0,ry=0;add(h,{name:'cliff depth',tick(dt){const k=1-Math.exp(-dt*3.5);rx+=((P.seen?P.x/W-.5:0)-rx)*k;ry+=((P.seen?P.y/H-.5:0)-ry)*k;im.style.transform=`translate3d(${(-rx*22).toFixed(2)}px,${(-ry*12+scrollY*.10).toFixed(2)}px,0) scale(1.05)`}})});
 }
 
-/* ---------- 3. the name is cut into the mountain, stands in fog, and birds sit on it ---------- */
+/* ---------- 3. birds sit on the name ---------- */
 const hero=$('.hero'),h1=$('#name');
 const NAME={spots:[],top:0,on:false};
-if(!calm)safe('name',()=>{
- const cv=document.createElement('canvas');cv.className='rock';cv.setAttribute('aria-hidden','true');h1.append(cv);
- const g=GLX(cv,`uniform sampler2D M,K,N,D;uniform vec2 res,pan,fit;uniform vec3 deep,light;uniform float t,up,rise,lo;
- void main(){vec2 as=vec2(res.x/res.y,1.),q=uv*as;float a=texture(M,uv).r;float px=1./res.y;
-  vec2 k=vec2(.70,.44)+pan+(uv-.5)*fit;float n0=texture(N,q*.13+vec2(t*.006,0.)).r;vec3 c=texture(K,k).rgb;float l=dot(c,vec3(.3,.59,.11));float rock=pow(clamp(l*1.7,0.,1.),.75);c=mix(deep,light,clamp(.92-uv.y*.85+(rock-.5)*.42+(n0-.5)*.35,0.,1.));
-  float lip=clamp(a-texture(M,uv-vec2(0.,3.*px)).r,0.,1.);c+=light*lip*.35;
-  float n1=texture(N,q*.21+vec2(-t*.011,t*.002)).r,n2=texture(N,q*.55+vec2(-t*.024,-t*.004)+n1*.2).r,n3=texture(N,q*1.5+vec2(-t*.04,t*.01)+n2*.15).r;float w=n1*.5+n2*.34+n3*.16;
-  float low=smoothstep(lo,mix(.98,1.06,step(.5,lo)),uv.y+rise*.7);float f=smoothstep(.18,.74,w*.62+low*.62-.22+rise*.35)*mix(1.,texture(D,uv).r,.96)*smoothstep(lo-.1,lo+.4,uv.y+rise);
-  float s=smoothstep(0.,.42,up*1.75-uv.x*.75-(1.-uv.y)*.12-w*.42);a*=s*(1.-f*mix(.76,1.,rise));o=vec4(c*a,a);}`);
- const css=getComputedStyle(root),rgb=n=>{const v=css.getPropertyValue(n).trim();return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255)};g.fv('deep',3,rgb('--deep'));g.fv('light',3,rgb('--light'));
- const mt=g.tex('M'),kt=g.tex('K',{mip:true});g.tex('N',{repeat:true}).grid(NS,NS,noise);const dt_=g.tex('D');let w,h,d,air,up=0,t0=0,rx=0,ry=0,ok=false;
- const im=new Image;im.onload=()=>{kt.pic(im);ok=true;size();h1.classList.add('cut')};
- const PAD=.10;
- const size=()=>{if(!ok)return;const r=h1.getBoundingClientRect();const fs=parseFloat(getComputedStyle(h1).fontSize);w=r.width;h=r.height+fs*PAD*2;d=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(w*h)));cv.style.cssText=`left:0;top:${-fs*PAD}px;width:${w}px;height:${h}px`;g.size(w*d,h*d);
-  // draw every letter exactly where the page puts it
-  const m=document.createElement('canvas');m.width=Math.round(w*d);m.height=Math.round(h*d);const c=m.getContext('2d',{willReadFrequently:true});c.fillStyle='#000';c.fillRect(0,0,m.width,m.height);c.fillStyle='#fff';const st=getComputedStyle(h1);c.font=`${st.fontWeight} ${fs*d}px Archivo, Arial, sans-serif`;c.textBaseline='alphabetic';const asc=c.measureText('M').fontBoundingBoxAscent;const L=[];
-  for(const sp of $$('span',h1)){const n=sp.firstChild,s=n.data;for(let i=0;i<s.length;i++){const R=document.createRange();R.setStart(n,i);R.setEnd(n,i+1);const b=R.getBoundingClientRect(),x=(b.left-r.left)*d,y=(b.top-r.top+fs*PAD)*d;c.fillText(s[i],x,y+asc);L.push([(b.left-r.left)*d,(b.right-r.left)*d,b.top])}}
-  mt.pic(m);
-  // where a bird can stand: flat places on top of the first line
-  const px=c.getImageData(0,0,m.width,m.height).data,y0=Math.min(...L.map(q=>q[2])),spots=[];for(const[xa,xb,ty]of L){if(ty>y0+4)continue;const lim=Math.round((ty-r.top+fs*PAD+fs*1.05)*d);const topAt=x=>{x=Math.round(x);if(x<0||x>=m.width)return 1e9;for(let y=0;y<Math.min(m.height,lim);y++)if(px[(y*m.width+x)*4]>128)return y;return 1e9};
-   const stp=Math.max(2,3*d),c0=[];for(let x=xa+3*d;x<xb-3*d;x+=stp){const y=topAt(x),e=2.6*d;if(y<1e8&&Math.abs(topAt(x-e)-y)<1.5*d&&Math.abs(topAt(x+e)-y)<1.5*d)c0.push([x,y])}if(!c0.length)continue;const hi=Math.min(...c0.map(q=>q[1]));const good=c0.filter(q=>q[1]<hi+fs*d*.03);const pick=good[Math.floor(good.length/2)];spots.push([pick[0]/d,pick[1]/d]);const far=good.filter(q=>Math.abs(q[0]-pick[0])>fs*d*.2);if(far.length)spots.push([far[far.length-1][0]/d,far[far.length-1][1]/d])}
-  const hb=hero.getBoundingClientRect();NAME.spots=spots.map(([x,y])=>({x:x+r.left-hb.left,y:y-fs*PAD+r.top-hb.top,who:null}));NAME.fs=fs;NAME.rev=(NAME.rev||0)+1;
-  const gw=w>700?120:64;air=new Air(gw,Math.max(14,Math.round(gw*h/w)))};
- h1.addEventListener('fit',()=>requestAnimationFrame(size));document.fonts.ready.then(()=>setTimeout(size,60));
- add(h1,{name:'name',size,fail:()=>h1.classList.remove('cut'),tick(dt,t){if(!ok||!air)return;const b=cv.getBoundingClientRect(),mx=(P.x-b.left)/w,my=(P.y-b.top)/h,ins=P.seen&&!away&&mx>-.05&&mx<1.05&&my>-.2&&my<1.2;t0=t0||t;up=Math.min(1,(t-t0)/1.9);NAME.on=up>.72;
-  if(ins){const k=air.w/w;air.push(mx*air.w,my*air.h,clamp(P.vx*k,-90,90)*.3,clamp(P.vy*k,-90,90)*.3,air.w*(w<700?.10:.062),clamp(.05+Math.hypot(P.vx,P.vy)/4200,0,.4))}air.step(dt,.30);dt_.grid(air.w,air.h,air.out,2);
-  const k=1-Math.exp(-dt*3);rx+=((P.seen?P.x/W-.5:.5*Math.sin(t*.22))-rx)*k;ry+=((P.seen?P.y/H-.5:0)-ry)*k;const A=w/h,sx=w>700?.50:.40;
-  g.f('res',w,h);g.f('t',t);g.f('up',1-Math.pow(1-up,2));g.f('lo',h1.classList.contains('two')?.64:.42);g.f('rise',clamp(scrollY/(H*.75),0,1)*.9);g.f('pan',-rx*.05,-ry*.03+clamp(scrollY/H)*.10);g.f('fit',sx,sx/A*1.5);g.draw()}});
- im.src='m/cliff.webp'});
+/* the name itself is plain text; this only finds the flat tops of its letters */
+if(!calm)safe('name',()=>{const size=()=>{const r=h1.getBoundingClientRect(),st=getComputedStyle(h1),fs=parseFloat(st.fontSize),pad=fs*.1,w=r.width,h=r.height+pad*2,d=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(w*h)));
+  const m=document.createElement('canvas');m.width=Math.round(w*d);m.height=Math.round(h*d);const c=m.getContext('2d',{willReadFrequently:true});c.fillStyle='#000';c.fillRect(0,0,m.width,m.height);c.fillStyle='#fff';c.font=`${st.fontWeight} ${fs*d}px Archivo, Arial, sans-serif`;c.textBaseline='alphabetic';const asc=c.measureText('M').fontBoundingBoxAscent,L=[];
+  for(const sp of $$('span',h1)){const n=sp.firstChild,t=n.data;for(let i=0;i<t.length;i++){const R=document.createRange();R.setStart(n,i);R.setEnd(n,i+1);const b=R.getBoundingClientRect(),x=(b.left-r.left)*d,y=(b.top-r.top+pad)*d;c.fillText(t[i],x,y+asc);L.push([x,(b.right-r.left)*d,b.top])}}
+  const px=c.getImageData(0,0,m.width,m.height).data,y0=Math.min(...L.map(q=>q[2])),spots=[];for(const[xa,xb,ty]of L){if(ty>y0+4)continue;const lim=Math.round((ty-r.top+pad+fs*1.05)*d);const topAt=x=>{x=Math.round(x);if(x<0||x>=m.width)return 1e9;for(let y=0;y<Math.min(m.height,lim);y++)if(px[(y*m.width+x)*4]>128)return y;return 1e9};
+   const stp=Math.max(2,3*d),c0=[];for(let x=xa+3*d;x<xb-3*d;x+=stp){const y=topAt(x),e=2.6*d;if(y<1e8&&Math.abs(topAt(x-e)-y)<1.5*d&&Math.abs(topAt(x+e)-y)<1.5*d)c0.push([x,y])}if(!c0.length)continue;const hi=Math.min(...c0.map(q=>q[1])),good=c0.filter(q=>q[1]<hi+fs*d*.03),pick=good[Math.floor(good.length/2)];spots.push([pick[0]/d,pick[1]/d]);const far=good.filter(q=>Math.abs(q[0]-pick[0])>fs*d*.2);if(far.length)spots.push([far[far.length-1][0]/d,far[far.length-1][1]/d])}
+  const hb=hero.getBoundingClientRect();NAME.spots=spots.map(([x,y])=>({x:x+r.left-hb.left,y:y-pad+r.top-hb.top,who:null}));NAME.fs=fs;NAME.rev=(NAME.rev||0)+1;NAME.on=true};
+ h1.addEventListener('fit',()=>requestAnimationFrame(size));document.fonts.ready.then(()=>setTimeout(size,60));add(h1,{name:'name',size,tick(){}})});
 
 /* birds: some fly over the cliff, some come down and sit on the letters */
 if(!calm)safe('birds',()=>{const cv=document.createElement('canvas');cv.className='flock';cv.setAttribute('aria-hidden','true');hero.append(cv);const c=cv.getContext('2d');let w,h,d,rev=0,z=1;const B=[];
