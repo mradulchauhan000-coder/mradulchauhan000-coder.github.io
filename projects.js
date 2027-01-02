@@ -5,7 +5,7 @@
    want it in the list, and change the words. The page does the rest.
 
    name     title of the project
-   group    work = made at CodeVyasa.  own = personal project
+   group    work = made at CodeVyasa.  ttn = made at TO THE NEW.  own = personal project
    type     Product film, Story film, Documentary, Company work ...
    length   for example  1 min
    about    one or two short sentences
@@ -28,7 +28,7 @@ window.SITE = {
 };
 
 // headings on the page, in this order
-window.GROUPS = { work: 'Work at CodeVyasa', own: 'Personal projects' };
+window.GROUPS = { work: 'Work at CodeVyasa', ttn: 'Work at TO THE NEW', own: 'Personal projects' };
 
 window.PROJECTS = [
   {
@@ -42,6 +42,94 @@ window.PROJECTS = [
     film: 'm/reel.mp4',
     skim: 'm/reel-skim.mp4',
     wave: [56,51,53,50,20,36,50,41,25,50,35,56,48,34,45,6,51,60,54,47,28,47,57,51,26,50,13,47,46,34,36,48,43,58,47,32,32,40,60,54,32,51,19,97,99,86,88,99,93,70,84,99,90,60,85,99,99,62,88,89,93,62,98,97,80,60,95,96,90,47,86,94,80,60,84,85,74,64,93,93,56,73,92,93,69,71,41,46,37,35,20,78,57,81,90,79,43,78,92,90,56,87,82,81,55,90,80,73,52,85,89,76,55,81,89,76,70,87,79,67,70,88,88,49,69,85,85,50,67,77,70,42,56,40,20,11,11,5,1,0]
+  },
+  {
+    name: "SaaS Product Engineering",
+    group: 'work',
+    type: 'Product explainer',
+    length: '55 s',
+    about: "Why the next wave of software will predict, recommend and act by itself, shown through one dashboard that spots a customer about to leave.",
+    big: true,
+    poster: 'm/saas-poster.webp',
+    loop: 'm/saas-loop.mp4',
+    film: 'm/saas.mp4',
+    skim: 'm/saas-skim.mp4',
+    wave: [58,76,63,67,96,76,79,74,63,99,84,76,84,61,63,72,93,86,89,82,67,80,72,90,86,89,79,90,92,70,99,83,77,87,96,81,83,61,98,85,99,71,73,88,78,66,96,99,98,85,69,95,85,87,68,73,91,97,79,75,68,86,58,94,94,83,65,82,89,79,89,80,82,75,98,84,84,81,89,86,85,84,84,57,69,97,81,71,94,83,96,92,91,77,94,99,79,94,87,75,74,63,98,81,75,84,84,77,73,78,76,92,85,85,88,89,89,80,71,84,89,82,84,94,74,61,97,78,91,66,81,73,79,68,80,79,78,66,72,74]
+  },
+  {
+    name: "AI Agents",
+    group: 'work',
+    type: 'Explainer',
+    length: '41 s',
+    about: "Why most AI agents don't understand the business they work in, and how MCP connects them to real company data.",
+    big: false,
+    poster: 'm/agents-poster.webp',
+    loop: 'm/agents-loop.mp4',
+    film: 'm/agents.mp4',
+    skim: 'm/agents-skim.mp4',
+    wave: [25,83,76,66,39,10,40,92,61,47,19,51,95,72,61,80,58,55,67,43,60,32,10,67,79,75,53,20,69,67,87,16,99,60,32,16,26,99,78,73,60,14,35,95,21,23,77,70,68,60,50,42,23,99,67,51,56,62,25,18,99,75,65,50,84,57,49,49,72,51,45,21,99,50,26,65,89,40,42,21,16,61,72,60,38,23,73,47,70,75,57,69,68,64,41,22,42,77,63,34,19,21,61,86,73,45,93,74,75,50,34,68,75,68,60,59,44,63,33,17,17,80,81,78,84,60,31,15,64,44,50,91,61,39,25,20,20,24,19,22]
+  },
+  {
+    name: "Is Software Dead?",
+    group: 'work',
+    type: 'Explainer',
+    length: '51 s',
+    about: "A paper-collage explainer on whether AI can rebuild software on its own, and what an experiment on 25 real programs showed.",
+    big: false,
+    poster: 'm/dead-poster.webp',
+    loop: 'm/dead-loop.mp4',
+    film: 'm/dead.mp4',
+    skim: 'm/dead-skim.mp4',
+    wave: [65,56,58,3,2,62,57,40,49,69,42,6,99,77,71,52,64,50,70,56,67,36,4,60,69,49,70,82,60,27,2,53,99,3,69,86,58,66,58,73,21,19,99,11,3,73,60,75,46,43,48,7,36,93,51,66,63,52,60,3,99,87,84,68,56,66,59,29,3,3,84,79,42,57,59,55,14,99,69,71,70,58,42,8,94,61,75,44,22,74,90,56,31,3,82,59,71,60,49,7,89,67,67,4,37,95,94,37,66,10,65,93,63,48,93,78,57,70,36,17,78,51,47,59,48,37,38,7,77,92,57,89,49,45,4,3,2,4,3,3]
+  },
+  {
+    name: "Reels",
+    group: 'work',
+    type: 'Culture videos',
+    length: '',
+    about: "Nine office and festival reels I made at CodeVyasa, playing together: Holi, guessing games, question rounds and days at work.",
+    big: true,
+    poster: 'm/mix-poster.webp',
+    loop: 'm/mix-loop.mp4'
+  },
+  {
+    name: "Inside a Cell",
+    group: 'ttn',
+    type: 'Science animation, JoVE',
+    length: '1 min 26 s',
+    about: "A tour of the cell, from the nucleus to the mitochondria. I was given the illustrations and did all the animation.",
+    big: true,
+    poster: 'm/cell-poster.webp',
+    loop: 'm/cell-loop.mp4',
+    film: 'm/cell.mp4',
+    skim: 'm/cell-skim.mp4',
+    wave: [44,99,70,93,75,90,32,99,49,61,55,84,79,36,0,90,84,53,66,64,20,93,73,47,59,51,54,71,46,19,0,78,57,80,73,82,51,56,86,49,33,0,84,48,60,65,59,48,48,87,79,62,41,12,66,74,99,83,85,49,33,0,53,52,54,69,40,21,5,90,32,98,68,77,99,93,67,50,20,0,77,81,54,67,96,63,68,75,58,0,60,93,58,64,75,76,76,50,89,56,7,0,94,80,65,73,58,75,57,71,47,78,37,61,84,90,47,84,55,66,48,15,0,99,74,90,40,61,64,47,87,40,81,45,66,53,24,0,0,0]
+  },
+  {
+    name: "Osmosis",
+    group: 'ttn',
+    type: 'Science animation, JoVE',
+    length: '1 min 19 s',
+    about: "How water moves in and out of cells, shown with raisins, plants and blood cells. I was given the illustrations and did all the animation.",
+    big: false,
+    poster: 'm/osmosis-poster.webp',
+    loop: 'm/osmosis-loop.mp4',
+    film: 'm/osmosis.mp4',
+    skim: 'm/osmosis-skim.mp4',
+    wave: [1,99,86,73,65,84,50,65,69,61,62,28,91,81,96,21,0,39,70,98,70,28,78,65,77,70,74,79,52,70,74,25,0,0,85,81,76,35,88,43,76,74,59,76,74,78,39,55,63,76,54,58,44,52,0,0,82,48,69,73,81,39,78,79,66,53,77,99,83,64,83,74,58,3,99,65,70,77,55,67,55,80,6,0,96,49,95,75,68,46,80,68,61,98,64,64,58,69,56,99,87,3,90,65,65,65,7,0,39,81,56,79,57,47,0,83,18,98,52,71,99,86,97,70,61,26,96,88,45,73,47,97,50,82,44,85,6,0,0,0]
+  },
+  {
+    name: "Pythagorean Variations",
+    group: 'ttn',
+    type: 'Maths short, Narayana',
+    length: '49 s',
+    about: "I was given the green screen footage and built everything around the teacher, then updated it through rounds of client feedback. This is a shorter cut.",
+    big: false,
+    poster: 'm/pyth-poster.webp',
+    loop: 'm/pyth-loop.mp4',
+    film: 'm/pyth.mp4',
+    skim: 'm/pyth-skim.mp4',
+    wave: [1,2,45,71,5,59,75,76,53,53,80,99,48,50,3,3,45,54,51,63,70,57,5,39,89,52,26,62,24,17,30,45,6,95,9,70,45,55,33,39,34,35,46,49,33,30,21,99,99,40,54,86,78,76,41,61,6,24,62,40,40,90,27,50,23,14,54,64,22,42,38,46,43,41,14,7,16,62,28,99,25,23,47,72,36,12,21,40,13,26,77,30,28,22,10,27,98,11,54,43,39,20,58,37,22,9,16,58,55,21,69,43,47,45,12,33,47,22,33,79,15,30,63,34,17,68,25,9,34,99,82,35,28,54,57,71,66,35,14,2]
   },
   {
     name: "Gist",
