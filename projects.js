@@ -5,6 +5,7 @@
    want it in the list, and change the words. The page does the rest.
 
    name     title of the project
+   group    work = made at CodeVyasa.  own = personal project
    type     Product film, Story film, Documentary, Company work ...
    length   for example  1 min
    about    one or two short sentences
@@ -26,9 +27,25 @@ window.SITE = {
   resume:   ''       // for example  m/Mradul_Chauhan_Resume.pdf
 };
 
+// headings on the page, in this order
+window.GROUPS = { work: 'Work at CodeVyasa', own: 'Personal projects' };
+
 window.PROJECTS = [
   {
+    name: "Showreel 2026",
+    type: 'Showreel',
+    length: '48 s',
+    about: "A year of my work in 48 seconds: product films, company explainers, documentaries and social edits.",
+    big: true,
+    poster: 'm/reel-poster.webp',
+    loop: 'm/reel-loop.mp4',
+    film: 'm/reel.mp4',
+    skim: 'm/reel-skim.mp4',
+    wave: [56,51,53,50,20,36,50,41,25,50,35,56,48,34,45,6,51,60,54,47,28,47,57,51,26,50,13,47,46,34,36,48,43,58,47,32,32,40,60,54,32,51,19,97,99,86,88,99,93,70,84,99,90,60,85,99,99,62,88,89,93,62,98,97,80,60,95,96,90,47,86,94,80,60,84,85,74,64,93,93,56,73,92,93,69,71,41,46,37,35,20,78,57,81,90,79,43,78,92,90,56,87,82,81,55,90,80,73,52,85,89,76,55,81,89,76,70,87,79,67,70,88,88,49,69,85,85,50,67,77,70,42,56,40,20,11,11,5,1,0]
+  },
+  {
     name: "Gist",
+    group: 'own',
     type: 'Product film',
     length: '1 min',
     about: "A launch film for an app that finds the part of a long voice note that needs you. The voice note becomes the film: its bars turn into a beach, a wedding drum, a runway and a city.",
@@ -41,6 +58,7 @@ window.PROJECTS = [
   },
   {
     name: "Trueline",
+    group: 'own',
     type: 'Product film',
     length: '1 min 6 s',
     about: "A mother gets a call in her son's voice, asking for money. Trueline is an app that holds the payment and calls the real son to check.",
@@ -53,6 +71,7 @@ window.PROJECTS = [
   },
   {
     name: "The Salt Hedge",
+    group: 'own',
     type: 'Documentary',
     length: '2 min 33 s',
     about: "In the 1870s a living hedge ran for hundreds of miles across India, grown by the British to protect a tax on salt. Told with old maps, plant prints and newspapers.",
@@ -66,6 +85,7 @@ window.PROJECTS = [
   },
   {
     name: "39 Minutes",
+    group: 'own',
     type: 'Documentary',
     length: '2 min 14 s',
     about: "In 1906 India got one standard time, and Bombay refused it. For almost 50 years the city ran on two clocks, 39 minutes apart.",

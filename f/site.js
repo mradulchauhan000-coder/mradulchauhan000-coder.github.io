@@ -17,18 +17,18 @@ const big=p=>`<article class="job" id="${id(p)}" data-type="${esc(p.type)}">${fr
  ${p.compare?`<div class="then"><div><h3>${esc(p.compare.title)}</h3><p>${esc(p.compare.text)}</p></div><div><div class="cmp" data-video="${esc(p.compare.video)}" data-still="${esc(p.compare.still)}"><canvas width="1120" height="630" role="img" aria-label="${esc(p.compare.left)} and ${esc(p.compare.right)} side by side"></canvas><input type="range" min="0" max="100" value="50" step="any" aria-label="Compare ${esc(p.compare.left)} and ${esc(p.compare.right)}"><i></i></div><div class="ends"><span>${esc(p.compare.left)}</span><span>${esc(p.compare.right)}</span></div></div></div>`:''}</article>`;
 const less=p=>`<article class="card" id="${id(p)}" data-type="${esc(p.type)}">${frame(p)}${line(p)}<h3>${esc(p.name)}</h3>${info(p)}<p>${esc(p.about)}</p>${by(p)}</article>`;
 let out='',row=[];const flush=()=>{if(row.length){out+=`<div class="cards">${row.map(less).join('')}</div>`;row=[]}};
-all.forEach(p=>{if(p.big){flush();out+=big(p)}else row.push(p)});flush();
+let g;all.forEach(p=>{if(p.group&&p.group!=g){flush();g=p.group;out+=`<h2 class="group">${esc((window.GROUPS||{})[g]||g)}</h2>`}if(p.big){flush();out+=big(p)}else row.push(p)});flush();
 $('#films').innerHTML=out;
-/* a list of titles appears by itself once there are more than six projects, with types to filter by */
+/* a list of titles appears by itself once there are more than twelve projects, with types to filter by */
 const types=[...new Set(all.map(p=>p.type).filter(Boolean))];
-if(all.length>6){const box=$('#list');box.hidden=false;box.innerHTML=(all.length>4&&types.length>1?`<div class="types" role="group" aria-label="Show">${['All',...types].map((t,i)=>`<button type="button" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>`:'')+`<ul>${all.map(p=>`<li data-type="${esc(p.type)}"><a href="#${id(p)}" data-peek="${esc(p.poster)}"><span>${esc(p.name)}</span><small>${esc(p.type)}</small><small>${esc(p.length)}</small></a></li>`).join('')}</ul>`;
+if(all.length>12){const box=$('#list');box.hidden=false;box.innerHTML=(all.length>4&&types.length>1?`<div class="types" role="group" aria-label="Show">${['All',...types].map((t,i)=>`<button type="button" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>`:'')+`<ul>${all.map(p=>`<li data-type="${esc(p.type)}"><a href="#${id(p)}" data-peek="${esc(p.poster)}"><span>${esc(p.name)}</span><small>${esc(p.type)}</small><small>${esc(p.length)}</small></a></li>`).join('')}</ul>`;
  $$('.types button',box).forEach(b=>b.onclick=()=>{$$('.types button',box).forEach(x=>x.setAttribute('aria-pressed',x==b));const t=b.textContent;$$('[data-type]').forEach(e=>e.hidden=t!='All'&&e.dataset.type!=t)})}
 
 /* ---- links ---- */
 if(S.email)$$('[data-mail]').forEach(a=>{a.href='mailto:'+S.email;if(a.dataset.mail=='show')a.textContent=S.email});else{$$('[data-mail],#copy').forEach(a=>a.hidden=true);$$('[data-links] a[href="#contact"]').forEach(a=>a.textContent='Contact me')}
 const more=[['LinkedIn',S.linkedin],['Behance',S.behance],['Resume',S.resume]].filter(x=>x[1]);
 $$('[data-links]').forEach(e=>e.insertAdjacentHTML('beforeend',more.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')));
-const first=all.find(plays);$$('[data-first]').forEach(a=>{if(!first)return a.remove();a.dataset.play=id(first);a.href=first.film||'#'+id(first);a.textContent=`Watch ${first.name}, ${first.length}`});
+const first=all.find(plays);$$('[data-first]').forEach(a=>{if(!first)return a.remove();a.dataset.play=id(first);a.href=first.film||'#'+id(first);a.textContent=first.type=='Showreel'?'Watch my showreel':`Watch “${first.name}”`});
 
 /* ---- silent clips play only while they are on screen ---- */
 const seen=new IntersectionObserver(es=>{for(const{target:v,isIntersecting:i}of es){v.onview=i;if(i&&!v.hold){if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'10% 0px'});

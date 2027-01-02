@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* if the browser kept an old copy of this page, fetch the new one straight away */
-(v=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():v).then(n=>{n=n.trim();let t;try{t=sessionStorage.tried;sessionStorage.tried=n}catch(e){t=n}if(n!==v&&t!==n)fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{}))('20261228c')</script>
+(v=>fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():v).then(n=>{n=n.trim();let t;try{t=sessionStorage.tried;sessionStorage.tried=n}catch(e){t=n}if(n!==v&&t!==n)fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{}))('20270102a')</script>
 <meta name="theme-color" content="#dfe4de">
 <meta name="description" content="Motion designer in Noida, India. Short films for SaaS and product explainers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23dfe4de' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2316221b' d='M3 27L15 7l6 9 3-4 6 15z'/%3E%3C/svg%3E">
@@ -35,8 +35,8 @@ h3{font-weight:560;font-size:clamp(22px,1.9vw,max(30px,1.4vw));letter-spacing:-.
 #land{position:fixed;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .veil,.flock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;will-change:transform;z-index:31}
-#cur b,#cur i{position:absolute}#cur b{left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 7px #dfe4decc}#cur i{left:-10px;top:-16px;width:27px;height:32px;background:var(--fog);clip-path:polygon(0 0,100% 50%,0 100%)}
-.fx button[data-film],.dot,.dot :not(#player,#player *){cursor:none}
+#cur b,#cur i{position:absolute}#cur b{left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 9px #dfe4de}#cur i{left:-10px;top:-16px;width:27px;height:32px;background:var(--fog);clip-path:polygon(0 0,100% 50%,0 100%)}
+.fx button[data-film],.dot,.dot :not(#player,#player *){cursor:none}.dot #player,#player,#player::backdrop,#player *{cursor:default}#player button,#player a{cursor:pointer}
 
 /* first screen */
 .hero{position:relative;min-height:max(600px,94svh);display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-block:calc(18px + env(safe-area-inset-top)) clamp(26px,4.4svh,48px)}
@@ -70,7 +70,7 @@ a.btn.go::before{content:"";border:solid #0000;border-width:7px 0 7px 11px;borde
 /* films */
 .job{scroll-margin-top:20px}.film>img{width:100%;height:100%;object-fit:cover}.film .over{position:absolute;inset:0;opacity:0;z-index:1}.film.skimming .over{opacity:1}
 .skim{position:relative;margin-top:14px}.skim canvas{width:100%;height:clamp(34px,5.4svh,54px)}.skim input{position:absolute;inset:-7px 0 auto;width:100%;height:calc(clamp(34px,5.4svh,54px) + 14px);opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y;z-index:2}.skim:focus-within canvas{outline:2px solid #16221b66;outline-offset:6px}.skim b{position:absolute;right:0;top:100%;font-size:.9em;font-weight:600;font-variant-numeric:tabular-nums}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,10vh,110px) var(--gap);padding-bottom:clamp(90px,17vh,200px)}.card h3{font-size:clamp(30px,3vw,max(48px,2.3vw));font-weight:480;letter-spacing:-.035em;margin:20px 0 2px}.meta{color:var(--soft);margin-bottom:12px}
+.group{font-size:clamp(34px,4.4vw,72px);font-weight:480;letter-spacing:-.04em;line-height:1.02;margin:0 0 clamp(26px,4.5vh,48px)}.group~.job h2{font-size:clamp(30px,3vw,max(48px,2.3vw));letter-spacing:-.035em;line-height:1.1}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,10vh,110px) var(--gap);padding-bottom:clamp(90px,17vh,200px)}.card h3{font-size:clamp(30px,3vw,max(48px,2.3vw));font-weight:480;letter-spacing:-.035em;margin:20px 0 2px}.meta{color:var(--soft);margin-bottom:12px}
 .card small,.say small{display:block;margin-top:12px;font-size:.9em;color:var(--soft)}
 .film button i{position:absolute;left:clamp(16px,1.7vw,28px);bottom:clamp(16px,1.7vw,28px);width:clamp(46px,3.6vw,62px);aspect-ratio:1;border-radius:50%;background:var(--dot);transition:opacity .25s}.film button i::before{content:"";position:absolute;left:39%;top:31%;width:32%;height:38%;background:var(--fog);clip-path:polygon(0 0,100% 50%,0 100%)}.film.skimming button i{opacity:0}@media(hover:hover){.fx .film button i{opacity:0}}.card{scroll-margin-top:20px}
 .job{padding-bottom:clamp(90px,17vh,200px)}#work{padding-top:clamp(8px,2svh,22px)}
@@ -106,9 +106,9 @@ td{padding:14px 0;border-top:1.5px solid #16221b33;vertical-align:top;line-heigh
 .end h2{margin-bottom:.32em}.mail{font-size:clamp(21px,2.5vw,max(40px,2vw));letter-spacing:-.02em;font-weight:520;display:inline-block;padding-block:10px;overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:.22em}
 footer{position:absolute;inset:auto 0 0;z-index:4;color:#c9d3ca;font-size:.9em}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;padding-bottom:26px}
 
-dialog{border:0;padding:0;margin:auto;background:#000;width:min(96vw,calc(86svh*16/9));aspect-ratio:16/9;max-width:none;max-height:none;overflow:visible}
+dialog{border:0;padding:0;margin:auto;background:#000;width:min(96vw,calc(82svh*16/9));aspect-ratio:16/9;max-width:none;max-height:none;overflow:visible}
 dialog::backdrop{background:#dfe4def2}dialog video,dialog iframe{display:block;width:100%;height:100%;border:0}
-dialog button{position:absolute;right:0;bottom:calc(100% + 6px);min-height:44px;padding:0 6px;background:none;border:0;color:var(--ink);font:600 18px Archivo,sans-serif;cursor:pointer}
+dialog button{position:absolute;right:0;bottom:calc(100% + 10px);min-height:44px;padding:0 22px;background:var(--ink);border:0;border-radius:99px;color:var(--fog);font:600 17px Archivo,sans-serif;cursor:pointer}dialog button:hover{background:#000}
 .yt{position:absolute;left:0;top:calc(100% + 6px);padding:10px 0;font-weight:600}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .fxland :is(.film,.cmp,.cliff,.forest){opacity:.999}
@@ -170,8 +170,8 @@ dialog button{position:absolute;right:0;bottom:calc(100% + 6px);min-height:44px;
 </main>
 
 <dialog id="player"><button type="button">Close</button><div></div></dialog>
-<script src="projects.js?v=20261228c" defer></script>
-<script src="f/site.js?v=20261228c" defer></script>
-<script src="f/play.js?v=20261228c" defer></script>
+<script src="projects.js?v=20270102a" defer></script>
+<script src="f/site.js?v=20270102a" defer></script>
+<script src="f/play.js?v=20270102a" defer></script>
 </body>
 </html>

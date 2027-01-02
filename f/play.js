@@ -189,12 +189,12 @@ if(!touch)safe('peek',()=>{const L=$$('[data-peek]');if(!L.length)return;const b
 /* ---------- 5. films lean towards the mouse and hand you a play button ---------- */
 if(!touch)safe('films',()=>{const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<b></b><i></i>';document.body.append(cur);root.classList.add('fx');
  /* a black dot takes the place of the arrow; if the page ever runs slowly the normal arrow comes back */
- let dot=!calm,late=16,seen=0;const tri=$('i',cur),disc=$('b',cur);if(dot)root.classList.add('dot');let dk=.18,link=null;
+ let dot=!calm,late=16,seen=0;const tri=$('i',cur),disc=$('b',cur);if(dot)root.classList.add('dot');let dk=.23,link=null;
  let over=null,x=P.x,y=P.y,k=0;document.addEventListener('pointerover',e=>{const m=e.pointerType=='mouse';over=m?e.target.closest('button[data-film]'):null;link=m&&!over?e.target.closest('a,button,summary,input,label'):null});
  const T=$$('.film').map(el=>({el,a:0,b:0,big:el.classList.contains('film')}));const vis=new Set;const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));T.forEach(q=>o.observe(q.el));
  add(null,{name:'films',tick(dt){const open=$('#player').open,here=P.seen&&P.type=='mouse'&&!away&&!open;
   if(dot&&here){late=lerp(late,dt*1000,.04);if(++seen>90&&late>42){dot=false;root.classList.remove('dot')}}
-  const f=dot?1:1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&here;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));dk+=((link||P.down?.13:.18)-dk)*(1-Math.exp(-dt*16));
+  const f=dot?1:1-Math.exp(-dt*(calm?60:13));x+=(P.x-x)*f;y+=(P.y-y)*f;const show=over&&here;k+=((show?1:0)-k)*(1-Math.exp(-dt*14));dk+=((link||P.down?.16:.23)-dk)*(1-Math.exp(-dt*16));
   const z=dot?lerp(dk,1,k):k;cur.style.opacity=(dot?here:k>.004)?1:0;cur.style.transform=`translate3d(${x}px,${y}px,0)`;disc.style.transform=`scale(${z.toFixed(3)})`;tri.style.transform=`scale(${k.toFixed(3)})`;
   if(calm)return;for(const q of T){if(!vis.has(q.el))continue;const r=q.el.getBoundingClientRect(),u=(P.x-r.left)/r.width,v=(P.y-r.top)/r.height,i=P.seen&&!away&&u>0&&u<1&&v>0&&v<1&&!q.el.classList.contains('below'),m=q.big?1.5:9,e=1-Math.exp(-dt*9);q.a+=((i?(u-.5)*m:0)-q.a)*e;q.b+=((i?(.5-v)*m:0)-q.b)*e;const on=Math.abs(q.a)+Math.abs(q.b)>.01;q.el.style.transform=on?`perspective(${q.big?1800:900}px) rotateX(${q.b}deg) rotateY(${q.a}deg)${q.big?'':` scale(${1+.02*(i?1:0)})`}`:''}}})});
 
